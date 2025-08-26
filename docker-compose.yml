@@ -1,0 +1,21 @@
+version: "3.8"
+services:
+  app:
+    build: .
+    volumes:
+      - ./:/app
+    environment:
+      - DB_URL=sqlite:///./sample_data/sample_sales.db
+    command: bash -c "python sample_data/generate_synthetic_sales.py && python src/etl.py --use_local_csv sample_data/sample_sales.csv"
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: example
+      POSTGRES_DB: sales
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

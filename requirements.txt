@@ -1,0 +1,9 @@
+pandas>=1.5
+numpy>=1.21
+sqlalchemy>=1.4
+psycopg2-binary>=2.9
+scikit-learn>=1.1
+matplotlib>=3.5
+tensorflow>=2.12
+joblib>=1.2
+python-dateutil>=2.8
